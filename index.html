@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrueque - Intercambio Tecnológico Sostenible</title>
+    <!-- Importamos la hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de Google Material Icons (Opcional, para mejor estética) -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header class="app-header">
+        <div class="logo">
+            <span class="material-icons">eco</span>
+            <h1>EcoTrueque</h1>
+        </div>
+        <div class="user-controls">
+            <!-- Selector de usuario simulado para pruebas -->
+            <select id="userSelector" class="user-select">
+                <option value="">-- Seleccionar Usuario --</option>
+                <option value="user1">Usuario A</option>
+                <option value="user2">Usuario B</option>
+            </select>
+            <button id="loginBtn" class="btn-primary">Ingresar</button>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="container">
+        
+        <!-- Sección de Notificaciones (Matches) -->
+        <section id="notifications" class="notifications-area hidden">
+            <!-- Aquí se inyectarán las alertas de Match -->
+        </section>
+
+        <!-- Panel de Control (Visible solo tras loguearse) -->
+        <div id="dashboard" class="dashboard hidden">
+            
+            <!-- Bienvenida -->
+            <h2 id="welcomeMsg">Bienvenido</h2>
+
+            <!-- Grid de Acciones Principales -->
+            <div class="actions-grid">
+                
+                <!-- Tarjeta: Ofrecer Producto -->
+                <div class="card action-card">
+                    <h3><span class="material-icons">add_circle</span> Ofrecer Componente</h3>
+                    <form id="offerForm">
+                        <div class="form-group">
+                            <label for="prodName">Nombre del Componente</label>
+                            <input type="text" id="prodName" placeholder="Ej: Tarjeta Gráfica GTX 1050" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCategory">Categoría</label>
+                            <select id="prodCategory" required>
+                                <option value="hardware">Hardware</option>
+                                <option value="perifericos">Periféricos</option>
+                                <option value="laptops">Laptops/PC</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCondition">Estado</label>
+                            <select id="prodCondition">
+                                <option value="nuevo">Nuevo</option>
+                                <option value="usado-bueno">Usado - Buen Estado</option>
+                                <option value="usado-regular">Usado - Regular</option>
+                                <option value="para-piezas">Para Piezas</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-success">Publicar Oferta</button>
+                    </form>
+                </div>
+
+                <!-- Tarjeta: Mi Lista de Deseos -->
+                <div class="card action-card">
+                    <h3><span class="material-icons">favorite</span> Mi Lista de Deseos</h3>
+                    <p class="hint">¿Qué buscas para armar tu setup?</p>
+                    <form id="wishForm">
+                        <div class="form-group">
+                            <label for="wishName">Nombre / Búsqueda</label>
+                            <input type="text" id="wishName" placeholder="Ej: Monitor 24 pulgadas" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wishCategory">Categoría</label>
+                            <select id="wishCategory" required>
+                                <option value="hardware">Hardware</option>
+                                <option value="perifericos">Periféricos</option>
+                                <option value="laptops">Laptops/PC</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-secondary">Agregar a Deseos</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Listados -->
+            <div class="lists-container">
+                
+                <!-- Mis Ofertas Activas -->
+                <section class="list-section">
+                    <h3>Mis Ofertas</h3>
+                    <div id="myOffersList" class="items-grid">
+                        <!-- Se llena con JS -->
+                        <p class="empty-state">No has publicado nada aún.</p>
+                    </div>
+                </section>
+
+                <!-- Mis Deseos -->
+                <section class="list-section">
+                    <h3>Mis Deseos</h3>
+                    <div id="myWishesList" class="items-grid">
+                        <!-- Se llena con JS -->
+                        <p class="empty-state">Tu lista de deseos está vacía.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Importamos la lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
